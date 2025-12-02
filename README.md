@@ -1,13 +1,53 @@
 # ETL Pipeline (Python + AWS)
 
-This repository contains a simple ETL script that reads a CSV, performs cleaning and transformation, and (optionally) uploads the cleaned file to AWS S3.
+A simple end-to-end ETL pipeline that ingests raw files, cleans and transforms the data, and loads outputs into AWS S3.
 
-Files:
-- `data.csv` — sample input data
-- `etl_pipeline.py` — main script (uses boto3 for AWS upload)
-- `pipeline_diagram.png` — visual flowchart of ETL steps
+## 🎯 Objectives
 
-How to run:
-1. Install dependencies: `pip install pandas boto3`
-2. Configure AWS credentials (if uploading to S3)
-3. Run: `python etl_pipeline.py`
+- Build a basic, reusable Python ETL workflow.  
+- Demonstrate ingest–transform–load steps clearly.  
+- Use AWS S3 as the storage layer for processed data.
+
+## 🔄 ETL Flow
+
+1. **Extract**  
+   - Read raw CSV/JSON files from a local `input/` folder (or another source).
+
+2. **Transform**  
+   - Clean column names and data types  
+   - Handle missing values and duplicates  
+   - Apply simple business rules (e.g. filter invalid rows)
+
+3. **Load**  
+   - Write the cleaned data to `output/`  
+   - Upload processed files to an **AWS S3** bucket
+
+## 🛠️ Tools & Libraries
+
+- Python  
+- `pandas` for data manipulation  
+- `boto3` for AWS S3 interaction  
+- `os` / `pathlib` for file handling  
+
+## 📁 Project Structure
+
+- `src/`
+  - `extract.py` – functions for reading raw data  
+  - `transform.py` – data cleaning and transformation logic  
+  - `load.py` – upload to S3  
+  - `main.py` – orchestrates the ETL steps
+- `config/`
+  - configuration for paths, bucket names, etc. (e.g. `config.yaml`)
+- `input/` – raw data (ignored in `.gitignore` if large)  
+- `output/` – processed data  
+- `README.md` – this file  
+
+*(You can adapt the structure to match your actual repo.)*
+
+## 🚀 How to Run (Example)
+
+1. Set your AWS credentials (e.g. via `aws configure` or environment variables).  
+2. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
